@@ -52,7 +52,7 @@ services:
       retries: 10
 
   nginx:
-    image: nginx:stable-alpine
+    image: nginx:1.30.8-alpine
     network_mode: "service:mtproxy"
     depends_on:
       - mtproxy
