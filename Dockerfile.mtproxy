@@ -2,8 +2,8 @@ FROM debian:bookworm AS builder
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates curl build-essential libssl-dev zlib1g-dev util-linux \
     && rm -rf /var/lib/apt/lists/*
-ARG MTPROXY_COMMIT=f36d8af769ffaeac36978d38c2c0f6d1104c2137
-ARG MTPROXY_SHA256=919795c416b870670841a21d1930ad97a24c7b84b9eb8c6f9e3de32f2fdf4655
+ARG MTPROXY_COMMIT=96cfd2faeeb6f0c98a79b5d2c5f1dc94fdff3806
+ARG MTPROXY_SHA256=7fe4696efbd5b0601b0e3fb823b698369a5a9d5eff83da20db7e4afb19d8483c
 WORKDIR /build
 RUN curl --fail --silent --show-error --location \
       --proto '=https' --proto-redir '=https' --tlsv1.2 \
