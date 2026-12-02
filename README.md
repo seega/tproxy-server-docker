@@ -196,7 +196,8 @@ an assurance of privacy or censorship resistance.
   — pinned commit `c8adb8b7c6b7fc46c12ae3acb68be9070c26a8e8`
   (29 September 2026).
 - [Official Telegram MTProxy](https://github.com/TelegramMessenger/MTProxy)
-  — pinned commit `f36d8af769ffaeac36978d38c2c0f6d1104c2137`.
+  — pinned commit `96cfd2faeeb6f0c98a79b5d2c5f1dc94fdff3806`
+  (17 November 2026).
 - [Upstream deployment instructions](https://github.com/telegramdesktop/tproxy-server/blob/master/README.md)
   and [public website requirements](https://github.com/telegramdesktop/tproxy-server/blob/master/PUBLIC_SITE.md).
 
