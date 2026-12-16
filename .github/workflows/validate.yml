@@ -50,3 +50,21 @@ jobs:
               exit 1
             fi
           done
+
+      - name: Fetch pinned tproxy-server sources
+        shell: bash
+        run: |
+          revision=$(sed -n 's/^repo_commit=//p' setup.sh)
+          if [[ ! "$revision" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Expected one full repo_commit SHA in setup.sh"
+            exit 1
+          fi
+          git init -q upstream
+          git -C upstream fetch --depth=1 https://github.com/telegramdesktop/tproxy-server.git "$revision"
+          git -C upstream checkout --quiet --detach "$revision"
+
+      - name: Build tproxy image and run Go tests
+        run: docker build --pull -f Dockerfile.tproxy .
+
+      - name: Build MTProxy image
+        run: docker build --pull -f Dockerfile.mtproxy .
